@@ -1,8 +1,0 @@
-# robots.txt for Team Spirit CS2 website
-# Allow all crawlers to index the site
-
-User-agent: *
-Allow: /
-
-# Sitemap (if available)
-# Sitemap: https://teamspirit.gg/sitemap.xml
