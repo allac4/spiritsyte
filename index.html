@@ -1,98 +1,25 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#123c53">
-  <title>Служба IT — заявки сотрудников | ГКБ № 1</title>
-  <link rel="stylesheet" href="styles.css">
+  <title>Проблемная страница — до оптимизации</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="app-shell">
-    <header class="topbar">
-      <a class="brand" href="#top" aria-label="На главную">
-        <span class="brand-mark" aria-hidden="true">IT</span>
-        <span class="brand-copy">
-          <strong>Служба IT</strong>
-          <small>Городская клиническая больница № 1 · Стерлитамак</small>
-        </span>
-      </a>
-      <div class="topbar-right">
-        <span class="local-indicator"><i></i> Локальная база</span>
-        <button class="admin-toggle" id="adminToggle" type="button" aria-pressed="false">
-          <span class="admin-icon" aria-hidden="true">⚙</span><span id="adminToggleText">Режим администратора</span>
-        </button>
-      </div>
-    </header>
+  <h1>Наш интернет-магазин электроники</h1>
 
-    <main id="top" class="main-content">
-      <section class="intro">
-        <div>
-          <p class="eyebrow">ВНУТРЕННИЙ СЕРВИС</p>
-          <h1>Заявки на IT-поддержку</h1>
-          <p class="intro-text">Сообщите о технической проблеме — заявка появится в общем списке на этом компьютере.</p>
-        </div>
-        <div class="intro-symbol" aria-hidden="true">
-          <svg viewBox="0 0 120 120" fill="none"><rect x="17" y="22" width="86" height="59" rx="8" stroke="currentColor" stroke-width="5"/><path d="M45 99h30M60 81v18M31 39h58M38 52h18M38 64h36" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><circle cx="88" cy="64" r="13" fill="#d9f4ed" stroke="currentColor" stroke-width="4"/><path d="m82 64 4 4 8-9" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </div>
-      </section>
+  <p>Добро пожаловать в наш магазин! Мы предлагаем широкий ассортимент современной электроники: смартфоны, ноутбуки, планшеты и аксессуары. Наша команда работает для вас с 2010 года, и за это время мы помогли тысячам клиентов выбрать идеальное устройство. Мы гордимся качеством обслуживания и быстрой доставкой по всей стране.</p>
 
-      <section class="stats-grid" aria-label="Сводка по заявкам">
-        <article class="stat-card"><span class="stat-label">Всего заявок</span><strong id="statTotal">0</strong><span class="stat-foot">в локальной базе</span></article>
-        <article class="stat-card"><span class="stat-label">Новые</span><strong id="statNew">0</strong><span class="stat-foot">ожидают обработки</span></article>
-        <article class="stat-card"><span class="stat-label">В работе</span><strong id="statProgress">0</strong><span class="stat-foot">выполняются</span></article>
-        <article class="stat-card"><span class="stat-label">Завершены</span><strong id="statDone">0</strong><span class="stat-foot">решённые обращения</span></article>
-      </section>
+  <p>В нашем каталоге представлены товары от ведущих мировых производителей. Мы тщательно отбираем продукцию, чтобы гарантировать надёжность и долговечность каждой покупки. Регулярно проводим акции и дарим скидки постоянным клиентам. Обращайтесь к нашим консультантам — они помогут подобрать технику под ваши задачи и бюджет.</p>
 
-      <div class="workspace">
-        <section class="panel form-panel" aria-labelledby="formTitle">
-          <div class="panel-heading">
-            <div><p class="eyebrow">ОБРАЩЕНИЕ</p><h2 id="formTitle">Создать заявку</h2></div>
-            <span class="step-badge">01</span>
-          </div>
-          <form id="requestForm">
-            <div class="field-row">
-              <label class="field"><span>ФИО сотрудника <b>*</b></span><input id="employeeName" name="employeeName" type="text" maxlength="100" placeholder="Например, Иванов Иван Иванович" required></label>
-              <label class="field"><span>Телефон / внутренний номер</span><input id="phone" name="phone" type="tel" maxlength="40" placeholder="Для обратной связи"></label>
-            </div>
-            <label class="field"><span>Группа подразделений <b>*</b></span><select id="departmentGroup" required><option value="">Выберите группу</option></select></label>
-            <label class="field"><span>Подразделение <b>*</b></span><select id="department" required disabled><option value="">Сначала выберите группу</option></select></label>
-            <div class="field-row">
-              <label class="field"><span>Кабинет / место</span><input id="location" type="text" maxlength="80" placeholder="Например, кабинет 214"></label>
-              <label class="field"><span>Тип проблемы <b>*</b></span><select id="category" required><option value="">Выберите тип</option><option>Компьютер / ноутбук</option><option>Принтер / сканер</option><option>Локальная сеть / интернет</option><option>Программное обеспечение</option><option>Учетная запись / доступ</option><option>Телефония</option><option>Периферийное оборудование</option><option>Другое</option></select></label>
-            </div>
-            <label class="field"><span>Приоритет</span><select id="priority"><option value="Обычный">Обычный</option><option value="Высокий">Высокий</option><option value="Низкий">Низкий</option></select></label>
-            <label class="field"><span>Описание проблемы <b>*</b></span><textarea id="description" rows="4" maxlength="1500" placeholder="Опишите, что произошло, какое устройство или программа не работает и когда возникла проблема…" required></textarea><small class="field-hint">Не указывайте данные пациентов, диагнозы, медицинские документы и пароли.</small></label>
-            <button class="primary-button" type="submit"><span>Отправить заявку</span><span aria-hidden="true">→</span></button>
-            <p class="form-note"><span aria-hidden="true">ⓘ</span> После отправки заявка сохранится в базе этого браузера.</p>
-          </form>
-        </section>
+  <p>Доставка осуществляется в течение 1–3 рабочих дней. Оплата возможна наличными, картой или онлайн. Гарантия на все товары — 12 месяцев. Если у вас возникнут вопросы, свяжитесь с нами по телефону или через форму обратной связи.</p>
 
-        <section class="panel requests-panel" aria-labelledby="requestsTitle">
-          <div class="panel-heading requests-heading">
-            <div><p class="eyebrow">УЧЁТ ОБРАЩЕНИЙ</p><h2 id="requestsTitle">Список заявок</h2></div>
-            <span class="requests-count" id="requestsCount">0 записей</span>
-          </div>
-          <div class="filters">
-            <label class="search-box"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Поиск по заявкам…" aria-label="Поиск по заявкам"></label>
-            <select id="statusFilter" aria-label="Фильтр по статусу"><option value="all">Все статусы</option><option value="Новая">Новая</option><option value="В работе">В работе</option><option value="Ожидает ответа">Ожидает ответа</option><option value="Завершена">Завершена</option><option value="Отклонена">Отклонена</option></select>
-          </div>
-          <div class="admin-tools" id="adminTools" hidden>
-            <span><b>Режим администратора</b><small>Можно менять статус и удалять записи на этом устройстве.</small></span>
-            <div class="tool-buttons"><button type="button" class="secondary-button" id="exportCsv">Экспорт CSV</button><button type="button" class="secondary-button" id="backupJson">Резервная копия</button></div>
-          </div>
-          <div id="requestsList" class="requests-list" aria-live="polite">
-            <div class="empty-state"><div class="empty-icon">▤</div><strong>Заявок пока нет</strong><p>Создайте первую заявку с помощью формы слева.</p></div>
-          </div>
-          <div class="list-footer"><span id="listFootnote">Показаны все обращения</span><button type="button" id="clearFilters" class="text-button">Сбросить фильтры</button></div>
-        </section>
-      </div>
+  <img src="https://picsum.photos/id/1/1200/800" alt="Фото 1" class="big-img">
+  <img src="https://picsum.photos/id/2/1200/800" alt="Фото 2" class="big-img">
+  <img src="https://picsum.photos/id/3/1200/800" alt="Фото 3" class="big-img">
+  <img src="https://picsum.photos/id/4/1200/800" alt="Фото 4" class="big-img">
 
-      <section class="notice"><span class="notice-icon" aria-hidden="true">!</span><p><strong>Важно о хранении данных.</strong> Это демонстрационный локальный прототип: записи хранятся только в IndexedDB текущего браузера и не передаются другим компьютерам. В нём нет авторизации и серверной защиты. Не используйте реальные персональные данные пациентов, медицинские сведения, пароли или другую конфиденциальную информацию.</p></section>
-      <footer class="footer"><span>Служба IT · ГКБ № 1, г. Стерлитамак</span><span>Учебный прототип системы учёта заявок</span></footer>
-    </main>
-  </div>
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="app.js"></script>
+  <a href="#" class="btn">Подробнее</a>
 </body>
 </html>
