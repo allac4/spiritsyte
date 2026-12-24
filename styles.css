@@ -1,45 +1,98 @@
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   font-family: Arial, sans-serif;
-  max-width: 900px;
+  max-width: 1100px;
   margin: 0 auto;
-  padding: 20px;
+  padding: 0 20px 40px;
   line-height: 1.6;
   color: #222;
+  background: #fff;
+  transition: background .3s, color .3s;
 }
 
-header h1 {
-  margin-bottom: 10px;
+/* ===== ЗАДАНИЕ 3: ТЁМНАЯ ТЕМА ===== */
+body.night {
+  background: #1a1a2e;
+  color: #e6e6e6;
 }
+body.night .header,
+body.night .nav,
+body.night .footer { background: #16213e; }
+body.night a { color: #8ab4f8; }
+body.night .log-table th,
+body.night .log-table td { border-color: #333; }
 
-h2 {
-  margin-top: 30px;
-  color: #222;
-}
-
-.gallery {
+/* ===== ШАПКА ===== */
+.header {
   display: flex;
-  flex-direction: column;
-  gap: 20px;
-  margin-top: 20px;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 0;
+  border-bottom: 2px solid #0077ff;
 }
 
-.img-wrap {
-  position: relative;
-  min-height: 533px;
+.header h1 { margin: 0; font-size: 28px; }
+
+/* ===== БУРГЕР ===== */
+.burger {
+  display: none;
+  font-size: 28px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: inherit;
+  padding: 8px 12px;
 }
+
+/* ===== МЕНЮ ===== */
+.nav ul {
+  display: flex;
+  gap: 25px;
+  list-style: none;
+  margin: 15px 0;
+  padding: 0;
+}
+.nav a {
+  text-decoration: none;
+  color: #0077ff;
+  font-weight: 600;
+}
+.nav a:hover { text-decoration: underline; }
+
+/* ===== КОНТЕНТ ===== */
+.content section { margin-bottom: 30px; }
+h2 { color: #0077ff; margin-top: 30px; }
+
+.catalog-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  list-style: none;
+  padding: 0;
+}
+.catalog-list li {
+  background: #eef5ff;
+  padding: 8px 16px;
+  border-radius: 6px;
+}
+
+/* ===== ГАЛЕРЕЯ ===== */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+.gallery h2 { grid-column: 1 / -1; }
+
+.img-wrap { position: relative; min-height: 300px; }
 
 .loader {
   position: absolute;
-  top: 50%;
-  left: 50%;
+  top: 50%; left: 50%;
   transform: translate(-50%, -50%);
   color: #888;
-  font-size: 18px;
-  z-index: 1;
+  font-size: 16px;
 }
 
 .big-img {
@@ -49,9 +102,10 @@ h2 {
   border-radius: 8px;
 }
 
+/* ===== КНОПКА ===== */
 .btn {
   display: inline-block;
-  margin-top: 30px;
+  margin-top: 20px;
   padding: 12px 24px;
   background: #0077ff;
   color: #fff;
@@ -59,13 +113,124 @@ h2 {
   border-radius: 6px;
   transition: background .2s;
 }
+.btn:hover { background: #005bb5; }
 
-.btn:hover {
-  background: #005bb5;
+/* ===== ЗАДАНИЕ 4: ЛАЙК ===== */
+.like-section { margin: 30px 0; }
+.like-btn {
+  font-size: 18px;
+  padding: 12px 24px;
+  background: #ff4081;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: transform .1s;
+}
+.like-btn:active { transform: scale(.95); }
+.like-msg {
+  display: none;
+  margin-top: 10px;
+  font-weight: bold;
+  color: #ff4081;
+  font-size: 18px;
+}
+.like-msg.show { display: block; }
+
+/* ===== ЗАДАНИЕ 5: ТАБЛИЦА ===== */
+.log-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.log-table th,
+.log-table td {
+  border: 1px solid #ccc;
+  padding: 8px 12px;
+  text-align: left;
+}
+.log-table th { background: #eef5ff; }
+body.night .log-table th { background: #16213e; }
+
+/* ===== ЗАДАНИЕ 1: БАННЕР IDLE ===== */
+.idle-banner {
+  display: none;
+  position: fixed;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  background: #fff;
+  border: 2px solid #0077ff;
+  border-radius: 12px;
+  padding: 30px 40px;
+  text-align: center;
+  box-shadow: 0 10px 40px rgba(0,0,0,.3);
+  z-index: 1000;
+}
+.idle-banner.show { display: block; }
+.idle-banner p { font-size: 20px; margin: 0 0 15px; }
+.idle-banner button {
+  padding: 10px 30px;
+  background: #0077ff;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 16px;
 }
 
-/* Адаптив */
-@media (max-width: 600px) {
-  .img-wrap { min-height: 300px; }
-  h1 { font-size: 24px; }
+/* ===== ЗАДАНИЕ 1: СЧЁТЧИК ===== */
+.click-counter {
+  position: fixed;
+  bottom: 20px; right: 20px;
+  background: #0077ff;
+  color: #fff;
+  padding: 10px 18px;
+  border-radius: 20px;
+  font-weight: bold;
+  z-index: 999;
 }
+
+/* ===== ФУТЕР ===== */
+.footer {
+  text-align: center;
+  padding: 20px 0;
+  margin-top: 40px;
+  border-top: 1px solid #ccc;
+  color: #666;
+}
+
+/* ===================================================== */
+/* ===== ЗАДАНИЕ 2: АДАПТИВНОСТЬ ПО БРЕЙКПОИНТАМ ===== */
+/* ===================================================== */
+
+/* Планшет: 768–1023px */
+@media (max-width: 1023px) {
+  .burger { display: block; }        /* показываем бургер */
+  .nav ul {
+    display: none;                   /* скрываем меню */
+    flex-direction: column;
+    gap: 10px;
+  }
+  .nav.open ul { display: flex; }    /* показываем при открытии */
+  .gallery { grid-template-columns: 1fr; }
+}
+
+/* Мобильный: <768px */
+@media (max-width: 767px) {
+  body {
+    padding: 0 12px 30px;
+    font-size: 18px;                 /* шрифт увеличивается */
+  }
+  .header h1 { font-size: 22px; }
+  .content section { margin-bottom: 20px; }
+  .gallery { gap: 15px; }
+  .img-wrap { min-height: 200px; }
+  .catalog-list { flex-direction: column; } /* контент в столбик */
+  .catalog-list li { width: 100%; text-align: center; }
+  .like-btn { width: 100%; font-size: 20px; }
+  .click-counter { bottom: 10px; right: 10px; font-size: 14px; padding: 6px 14px; }
+  .log-table { font-size: 12px; }
+  .log-table th, .log-table td { padding: 5px 6px; }
+}
+
+/* Десктоп ≥1024px — базовые стили выше, ничего не меняем */
