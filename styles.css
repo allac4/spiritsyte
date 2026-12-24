@@ -1,28 +1,71 @@
+* {
+  box-sizing: border-box;
+}
+
 body {
   font-family: Arial, sans-serif;
   max-width: 900px;
   margin: 0 auto;
   padding: 20px;
   line-height: 1.6;
-}
-
-h1 {
   color: #222;
 }
 
+header h1 {
+  margin-bottom: 10px;
+}
+
+h2 {
+  margin-top: 30px;
+  color: #222;
+}
+
+.gallery {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.img-wrap {
+  position: relative;
+  min-height: 533px;
+}
+
+.loader {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: #888;
+  font-size: 18px;
+  z-index: 1;
+}
+
 .big-img {
-  width: 800px;
-  height: 533px;
+  width: 100%;
+  height: auto;
   display: block;
-  margin: 20px 0;
-  object-fit: cover;
+  border-radius: 8px;
 }
 
 .btn {
   display: inline-block;
+  margin-top: 30px;
   padding: 12px 24px;
   background: #0077ff;
   color: #fff;
   text-decoration: none;
   border-radius: 6px;
+  transition: background .2s;
+}
+
+.btn:hover {
+  background: #005bb5;
+}
+
+/* Адаптив */
+@media (max-width: 600px) {
+  .img-wrap { min-height: 300px; }
+  h1 { font-size: 24px; }
 }
