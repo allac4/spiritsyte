@@ -3,26 +3,39 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Интернет-магазин электроники: смартфоны, ноутбуки, планшеты, аксессуары. Доставка 1–3 дня, гарантия 12 месяцев.">
+  <meta name="description" content="Интернет-магазин электроники: смартфоны, ноутбуки, планшеты, аксессуары.">
   <title>Интернет-магазин электроники</title>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <header>
+  <!-- ===== ШАПКА ===== -->
+  <header class="header">
     <h1>Интернет-магазин электроники</h1>
+    <button class="burger" id="burger" aria-label="Меню">☰</button>
   </header>
 
-  <main>
+  <!-- ===== МЕНЮ ===== -->
+  <nav class="nav" id="nav">
+    <ul>
+      <li><a href="#about">О нас</a></li>
+      <li><a href="#catalog">Каталог</a></li>
+      <li><a href="#delivery">Доставка</a></li>
+      <li><a href="#gallery">Фото</a></li>
+    </ul>
+  </nav>
 
-    <section>
+  <!-- ===== КОНТЕНТ ===== -->
+  <main class="content">
+
+    <section id="about">
       <h2>О нас</h2>
       <p>Продаём смартфоны, ноутбуки и аксессуары с 2010 года. Помогли тысячам клиентов выбрать технику.</p>
     </section>
 
-    <section>
+    <section id="catalog">
       <h2>Каталог</h2>
-      <ul>
+      <ul class="catalog-list">
         <li>Смартфоны</li>
         <li>Ноутбуки</li>
         <li>Планшеты</li>
@@ -30,51 +43,75 @@
       </ul>
     </section>
 
-    <section>
+    <section id="delivery">
       <h2>Доставка и оплата</h2>
       <p>Доставляем за 1–3 дня. Оплата картой, наличными или онлайн. Гарантия — 12 месяцев.</p>
     </section>
 
-    <section class="gallery" aria-label="Фотографии товаров">
+    <!-- ===== ЗАДАНИЕ 4: КНОПКА «МНЕ НРАВИТСЯ» ===== -->
+    <section class="like-section">
+      <button class="like-btn" id="likeBtn">❤ Мне нравится</button>
+      <p class="like-msg" id="likeMsg">Вы активный пользователь!</p>
+    </section>
+
+    <!-- ===== ГАЛЕРЕЯ ===== -->
+    <section id="gallery" class="gallery">
       <h2>Фото товаров</h2>
 
       <div class="img-wrap">
         <span class="loader">Загрузка…</span>
         <img src="https://avatars.mds.yandex.net/get-mpic/17765397/2a0000019dd1df6e1923b487f7a779552959/orig"
-             loading="lazy" decoding="async"
-             alt="Смартфон 1" width="800" height="533" class="big-img"
+             loading="lazy" decoding="async" alt="Смартфон 1" width="800" height="533" class="big-img"
              onload="this.previousElementSibling.style.display='none'">
       </div>
-
       <div class="img-wrap">
         <span class="loader">Загрузка…</span>
         <img src="https://avatars.mds.yandex.net/get-mpic/18720917/2a0000019cb84f5a5ca5d60cb35c7fafd348/orig"
-             loading="lazy" decoding="async"
-             alt="Смартфон 2" width="800" height="533" class="big-img"
+             loading="lazy" decoding="async" alt="Смартфон 2" width="800" height="533" class="big-img"
              onload="this.previousElementSibling.style.display='none'">
       </div>
-
       <div class="img-wrap">
         <span class="loader">Загрузка…</span>
         <img src="https://avatars.mds.yandex.net/get-mpic/20941000/2a0000019f62f52e559efb62db0e58e6d7a2/orig"
-             loading="lazy" decoding="async"
-             alt="Ноутбук 1" width="800" height="533" class="big-img"
+             loading="lazy" decoding="async" alt="Ноутбук 1" width="800" height="533" class="big-img"
              onload="this.previousElementSibling.style.display='none'">
       </div>
-
       <div class="img-wrap">
         <span class="loader">Загрузка…</span>
-        <img src="https://avatars.mds.yandex.net/get-mpic/16485002/2a0000019bc8bed26561f5a6dd96cb97b929/orig"
-             loading="lazy" decoding="async"
-             alt="Ноутбук 2" width="800" height="533" class="big-img"
+        <img src="https://avatars.mds.yandex.net/get-mpic/16485002/2a0000019bc8bed26561f5a6dd96cb97b929/"
+             loading="lazy" decoding="async" alt="Ноутбук 2" width="800" height="533" class="big-img"
              onload="this.previousElementSibling.style.display='none'">
       </div>
+    </section>
 
+    <!-- ===== ЗАДАНИЕ 5: ТАБЛИЦА СОБЫТИЙ ===== -->
+    <section class="log-section">
+      <h2>Журнал событий</h2>
+      <table class="log-table" id="logTable">
+        <thead>
+          <tr><th>Время</th><th>Событие</th><th>Доп. информация</th></tr>
+        </thead>
+        <tbody id="logBody"></tbody>
+      </table>
     </section>
 
     <a href="#" class="btn">Подробнее</a>
-
   </main>
 
+  <!-- ===== ФУТЕР ===== -->
+  <footer class="footer">
+    <p>© 2025 Интернет-магазин электроники</p>
+  </footer>
+
+  <!-- ===== ЗАДАНИЕ 1: БАННЕР «ВЫ ЗДЕСЬ?» ===== -->
+  <div class="idle-banner" id="idleBanner">
+    <p>Вы здесь?</p>
+    <button id="idleYes">Да</button>
+  </div>
+
+  <!-- ===== ЗАДАНИЕ 1: СЧЁТЧИК КЛИКОВ ===== -->
+  <div class="click-counter" id="clickCounter">Кликов: 0</div>
+
+  <script src="script.js"></script>
 </body>
 </html>
