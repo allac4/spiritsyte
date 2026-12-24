@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Интернет-магазин электроники: смартфоны, ноутбуки, планшеты, аксессуары.">
-  <title>Интернет-магазин электроники</title>
+  <meta name="description" content="Стендоффчик — магазин стендов, стоек и подставок для дома и офиса.">
+  <title>Стендоффчик — стенды и подставки</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
   <!-- ===== ШАПКА ===== -->
   <header class="header">
-    <h1>Интернет-магазин электроники</h1>
+    <h1>Стендоффчик</h1>
     <button class="burger" id="burger" aria-label="Меню">☰</button>
   </header>
 
@@ -21,7 +21,7 @@
       <li><a href="#about">О нас</a></li>
       <li><a href="#catalog">Каталог</a></li>
       <li><a href="#delivery">Доставка</a></li>
-      <li><a href="#gallery">Фото</a></li>
+      <li><a href="#reviews">Отзывы</a></li>
     </ul>
   </nav>
 
@@ -30,22 +30,22 @@
 
     <section id="about">
       <h2>О нас</h2>
-      <p>Продаём смартфоны, ноутбуки и аксессуары с 2010 года. Помогли тысячам клиентов выбрать технику.</p>
+      <p>«Стендоффчик» — магазин стендов, стоек и подставок для дома, офиса и выставок. Работаем с 2018 года. Делаем удобные решения для презентаций, торговых точек и рабочих мест.</p>
     </section>
 
     <section id="catalog">
       <h2>Каталог</h2>
       <ul class="catalog-list">
-        <li>Смартфоны</li>
-        <li>Ноутбуки</li>
-        <li>Планшеты</li>
-        <li>Аксессуары</li>
+        <li>Стенды для выставок</li>
+        <li>Стойки для буклетов</li>
+        <li>Подставки для ноутбуков</li>
+        <li>Держатели для телефонов</li>
       </ul>
     </section>
 
     <section id="delivery">
       <h2>Доставка и оплата</h2>
-      <p>Доставляем за 1–3 дня. Оплата картой, наличными или онлайн. Гарантия — 12 месяцев.</p>
+      <p>Доставляем по всей России за 2–5 дней. Оплата картой, наличными или онлайн. Гарантия на все стенды — 12 месяцев.</p>
     </section>
 
     <!-- ===== ЗАДАНИЕ 4: КНОПКА «МНЕ НРАВИТСЯ» ===== -->
@@ -54,33 +54,36 @@
       <p class="like-msg" id="likeMsg">Вы активный пользователь!</p>
     </section>
 
-    <!-- ===== ГАЛЕРЕЯ ===== -->
-    <section id="gallery" class="gallery">
-      <h2>Фото товаров</h2>
+    <!-- ===== КАРТОЧКИ ТОВАРОВ (CSS-заглушки вместо фото) ===== -->
+    <section id="reviews" class="cards">
+      <h2>Популярные стенды</h2>
 
-      <div class="img-wrap">
-        <span class="loader">Загрузка…</span>
-        <img src="https://avatars.mds.yandex.net/get-mpic/17765397/2a0000019dd1df6e1923b487f7a779552959/orig"
-             loading="lazy" decoding="async" alt="Смартфон 1" width="800" height="533" class="big-img"
-             onload="this.previousElementSibling.style.display='none'">
+      <div class="card">
+        <div class="card-visual card-1">Стенд «Витрина»</div>
+        <h3>Стенд «Витрина»</h3>
+        <p>Выставочный стенд 2×2 м. Сборка за 15 минут.</p>
+        <span class="price">12 900 ₽</span>
       </div>
-      <div class="img-wrap">
-        <span class="loader">Загрузка…</span>
-        <img src="https://avatars.mds.yandex.net/get-mpic/18720917/2a0000019cb84f5a5ca5d60cb35c7fafd348/orig"
-             loading="lazy" decoding="async" alt="Смартфон 2" width="800" height="533" class="big-img"
-             onload="this.previousElementSibling.style.display='none'">
+
+      <div class="card">
+        <div class="card-visual card-2">Стойка «Буклет»</div>
+        <h3>Стойка «Буклет»</h3>
+        <p>Металлическая стойка для буклетов и листовок.</p>
+        <span class="price">3 500 ₽</span>
       </div>
-      <div class="img-wrap">
-        <span class="loader">Загрузка…</span>
-        <img src="https://avatars.mds.yandex.net/get-mpic/20941000/2a0000019f62f52e559efb62db0e58e6d7a2/orig"
-             loading="lazy" decoding="async" alt="Ноутбук 1" width="800" height="533" class="big-img"
-             onload="this.previousElementSibling.style.display='none'">
+
+      <div class="card">
+        <div class="card-visual card-3">Подставка «Ноут»</div>
+        <h3>Подставка «Ноут»</h3>
+        <p>Регулируемая подставка для ноутбука. Алюминий.</p>
+        <span class="price">1 890 ₽</span>
       </div>
-      <div class="img-wrap">
-        <span class="loader">Загрузка…</span>
-        <img src="https://avatars.mds.yandex.net/get-mpic/16485002/2a0000019bc8bed26561f5a6dd96cb97b929/"
-             loading="lazy" decoding="async" alt="Ноутбук 2" width="800" height="533" class="big-img"
-             onload="this.previousElementSibling.style.display='none'">
+
+      <div class="card">
+        <div class="card-visual card-4">Держатель «Телефон»</div>
+        <h3>Держатель «Телефон»</h3>
+        <p>Настольный держатель для смартфона. Складной.</p>
+        <span class="price">690 ₽</span>
       </div>
     </section>
 
@@ -100,7 +103,7 @@
 
   <!-- ===== ФУТЕР ===== -->
   <footer class="footer">
-    <p>© 2025 Интернет-магазин электроники</p>
+    <p>© 2025 Стендоффчик — стенды и подставки</p>
   </footer>
 
   <!-- ===== ЗАДАНИЕ 1: БАННЕР «ВЫ ЗДЕСЬ?» ===== -->
